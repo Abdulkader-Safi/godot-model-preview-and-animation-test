@@ -11,9 +11,10 @@ config_version=5
 [application]
 
 config/name="Model_Preview"
-config/run/main_scene="res://main.tscn"
+run/main_scene="uid://boo40cq2bogip"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
+config/run/main_scene="res://main.tscn"
 
 [display]
 
