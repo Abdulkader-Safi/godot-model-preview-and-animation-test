@@ -1,6 +1,5 @@
 extends Control
 
-@onready var select_model_button: Button = %SelectModelButton
 @onready var model_name_label: Label = %ModelNameLabel
 @onready var animation_list: ItemList = %AnimationList
 @onready var play_button: Button = %PlayButton
@@ -11,6 +10,9 @@ extends Control
 @onready var camera: Camera3D = %Camera3D
 @onready var camera_pivot: Node3D = %CameraPivot
 @onready var viewport_container: SubViewportContainer = %ViewportContainer
+@onready var model_library_list: ItemList = %ModelLibraryList
+@onready var import_model_button: Button = %ImportModelButton
+@onready var remove_model_button: Button = %RemoveModelButton
 
 var current_model: Node3D = null
 var animation_player: AnimationPlayer = null
@@ -19,6 +21,13 @@ var selected_animation: String = ""
 var model_skeleton: Skeleton3D = null
 var root_bone_idx: int = -1
 var root_bone_rest: Transform3D
+
+# Model library
+var library_model_paths: Array[String] = []
+var selected_library_index: int = -1
+
+const MODELS_DIR := "user://models/"
+const LIBRARY_FILE := "user://model_library.cfg"
 
 # Camera orbit controls
 var camera_distance: float = 3.0
@@ -38,15 +47,151 @@ const MAX_PITCH: float = 89.0
 
 
 func _ready() -> void:
-	select_model_button.pressed.connect(_on_select_model_pressed)
+	# Connect signals
 	file_dialog.file_selected.connect(_on_file_selected)
 	animation_list.item_selected.connect(_on_animation_selected)
 	play_button.pressed.connect(_on_play_pressed)
 	pause_button.pressed.connect(_on_pause_pressed)
 	stop_button.pressed.connect(_on_stop_pressed)
 
-	viewport_container.unique_name_in_owner = true
+	# Model library signals
+	import_model_button.pressed.connect(_on_import_model_pressed)
+	remove_model_button.pressed.connect(_on_remove_model_pressed)
+	model_library_list.item_selected.connect(_on_library_item_selected)
+
+	_ensure_models_directory()
+	_load_library()
+	_refresh_library_list()
 	_update_camera_transform()
+
+
+func _ensure_models_directory() -> void:
+	var dir := DirAccess.open("user://")
+	if dir and not dir.dir_exists("models"):
+		dir.make_dir("models")
+
+
+func _load_library() -> void:
+	library_model_paths.clear()
+
+	var config := ConfigFile.new()
+	var error := config.load(LIBRARY_FILE)
+	if error != OK:
+		return
+
+	var count := config.get_value("library", "count", 0) as int
+	for i in count:
+		var path := config.get_value("library", "model_%d" % i, "") as String
+		if path != "" and FileAccess.file_exists(path):
+			library_model_paths.append(path)
+
+	# Re-save to clean up any missing files
+	_save_library()
+
+
+func _save_library() -> void:
+	var config := ConfigFile.new()
+	config.set_value("library", "count", library_model_paths.size())
+
+	for i in library_model_paths.size():
+		config.set_value("library", "model_%d" % i, library_model_paths[i])
+
+	config.save(LIBRARY_FILE)
+
+
+func _refresh_library_list() -> void:
+	model_library_list.clear()
+	selected_library_index = -1
+	remove_model_button.disabled = true
+
+	for path in library_model_paths:
+		var file_name := path.get_file()
+		model_library_list.add_item(file_name)
+
+
+func _on_import_model_pressed() -> void:
+	file_dialog.popup_centered()
+
+
+func _on_file_selected(path: String) -> void:
+	_import_model(path)
+
+
+func _import_model(source_path: String) -> void:
+	var file_name := source_path.get_file()
+	var dest_path := MODELS_DIR + file_name
+
+	# Handle duplicate filenames
+	var counter := 1
+	while FileAccess.file_exists(dest_path):
+		var base_name := file_name.get_basename()
+		var extension := file_name.get_extension()
+		dest_path = MODELS_DIR + base_name + "_" + str(counter) + "." + extension
+		counter += 1
+
+	# Copy file to models directory
+	var source_file := FileAccess.open(source_path, FileAccess.READ)
+	if not source_file:
+		push_error("Failed to open source file: " + source_path)
+		return
+
+	var content := source_file.get_buffer(source_file.get_length())
+	source_file.close()
+
+	var dest_file := FileAccess.open(dest_path, FileAccess.WRITE)
+	if not dest_file:
+		push_error("Failed to create destination file: " + dest_path)
+		return
+
+	dest_file.store_buffer(content)
+	dest_file.close()
+
+	# Add to library
+	library_model_paths.append(dest_path)
+	_save_library()
+	_refresh_library_list()
+
+	# Select and load the newly imported model
+	var new_index := library_model_paths.size() - 1
+	model_library_list.select(new_index)
+	_on_library_item_selected(new_index)
+
+
+func _on_library_item_selected(index: int) -> void:
+	selected_library_index = index
+	remove_model_button.disabled = false
+
+	if index >= 0 and index < library_model_paths.size():
+		load_model(library_model_paths[index])
+
+
+func _on_remove_model_pressed() -> void:
+	if selected_library_index < 0 or selected_library_index >= library_model_paths.size():
+		return
+
+	var path_to_remove := library_model_paths[selected_library_index]
+
+	# Delete the file
+	var dir := DirAccess.open("user://")
+	if dir:
+		# Get relative path from user://
+		var relative_path := path_to_remove.replace("user://", "")
+		dir.remove(relative_path)
+
+	# Remove from library
+	library_model_paths.remove_at(selected_library_index)
+	_save_library()
+	_refresh_library_list()
+
+	# Clear current model if it was the removed one
+	if current_model:
+		current_model.queue_free()
+		current_model = null
+		animation_player = null
+		model_name_label.text = "No model loaded"
+		animation_list.clear()
+		animation_names.clear()
+		_update_controls_state(false)
 
 
 func _input(event: InputEvent) -> void:
@@ -116,14 +261,6 @@ func _update_camera_transform() -> void:
 
 	# Set camera distance
 	camera.position = Vector3(0, 0, camera_distance)
-
-
-func _on_select_model_pressed() -> void:
-	file_dialog.popup_centered()
-
-
-func _on_file_selected(path: String) -> void:
-	load_model(path)
 
 
 func load_model(path: String) -> void:

@@ -56,39 +56,68 @@ horizontal_alignment = 1
 [node name="HSeparator" type="HSeparator" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer"]
 layout_mode = 2
 
-[node name="SelectModelButton" type="Button" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer"]
+[node name="VSplitContainer" type="VSplitContainer" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ModelLibrarySection" type="VBoxContainer" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="ModelsLabel" type="Label" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer/ModelLibrarySection"]
+layout_mode = 2
+text = "Model Library:"
+
+[node name="ModelLibraryList" type="ItemList" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer/ModelLibrarySection"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ModelButtonsContainer" type="HBoxContainer" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer/ModelLibrarySection"]
+layout_mode = 2
+
+[node name="ImportModelButton" type="Button" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer/ModelLibrarySection/ModelButtonsContainer"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Select Model..."
+size_flags_horizontal = 3
+text = "Import"
 
-[node name="ModelNameLabel" type="Label" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer"]
+[node name="RemoveModelButton" type="Button" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer/ModelLibrarySection/ModelButtonsContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+text = "Remove"
+
+[node name="ModelNameLabel" type="Label" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer/ModelLibrarySection"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "No model loaded"
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="HSeparator2" type="HSeparator" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer"]
+[node name="AnimationSection" type="VBoxContainer" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer"]
 layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 4
 
-[node name="AnimationsLabel" type="Label" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer"]
+[node name="AnimationsLabel" type="Label" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer/AnimationSection"]
 layout_mode = 2
 text = "Animations:"
 
-[node name="AnimationList" type="ItemList" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer"]
+[node name="AnimationList" type="ItemList" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer/AnimationSection"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 200)
+custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="HSeparator3" type="HSeparator" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer"]
-layout_mode = 2
-
-[node name="ControlsContainer" type="HBoxContainer" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer"]
+[node name="ControlsContainer" type="HBoxContainer" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer/AnimationSection"]
 layout_mode = 2
 alignment = 1
 
-[node name="PlayButton" type="Button" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/ControlsContainer"]
+[node name="PlayButton" type="Button" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer/AnimationSection/ControlsContainer"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(70, 0)
 layout_mode = 2
@@ -96,7 +125,7 @@ size_flags_horizontal = 3
 disabled = true
 text = "Play"
 
-[node name="PauseButton" type="Button" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/ControlsContainer"]
+[node name="PauseButton" type="Button" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer/AnimationSection/ControlsContainer"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(70, 0)
 layout_mode = 2
@@ -104,7 +133,7 @@ size_flags_horizontal = 3
 disabled = true
 text = "Pause"
 
-[node name="StopButton" type="Button" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/ControlsContainer"]
+[node name="StopButton" type="Button" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer/AnimationSection/ControlsContainer"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(70, 0)
 layout_mode = 2
