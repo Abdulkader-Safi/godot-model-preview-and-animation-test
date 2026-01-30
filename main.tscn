@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://boo40cq2bogip"]
+[gd_scene format=3 uid="uid://boo40cq2bogip"]
 
 [ext_resource type="Script" uid="uid://68sedse17fph" path="res://main.gd" id="1_main"]
 
@@ -15,7 +15,7 @@ ambient_light_color = Color(0.8, 0.8, 0.8, 1)
 ambient_light_energy = 0.5
 tonemap_mode = 2
 
-[node name="Main" type="Control"]
+[node name="Main" type="Control" unique_id=1841556122]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -24,100 +24,101 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_main")
 
-[node name="HSplitContainer" type="HSplitContainer" parent="."]
+[node name="HSplitContainer" type="HSplitContainer" parent="." unique_id=954435380]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+split_offsets = PackedInt32Array(250)
 split_offset = 250
 
-[node name="Sidebar" type="PanelContainer" parent="HSplitContainer"]
+[node name="Sidebar" type="PanelContainer" parent="HSplitContainer" unique_id=170539415]
 custom_minimum_size = Vector2(280, 0)
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="HSplitContainer/Sidebar"]
+[node name="MarginContainer" type="MarginContainer" parent="HSplitContainer/Sidebar" unique_id=222696661]
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HSplitContainer/Sidebar/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="HSplitContainer/Sidebar/MarginContainer" unique_id=1405867894]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="TitleLabel" type="Label" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer"]
+[node name="TitleLabel" type="Label" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer" unique_id=1463942135]
 layout_mode = 2
 text = "Model Preview Tool"
 horizontal_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer"]
+[node name="HSeparator" type="HSeparator" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer" unique_id=2085900732]
 layout_mode = 2
 
-[node name="VSplitContainer" type="VSplitContainer" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer"]
+[node name="VSplitContainer" type="VSplitContainer" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer" unique_id=2085345496]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="ModelLibrarySection" type="VBoxContainer" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer"]
+[node name="ModelLibrarySection" type="VBoxContainer" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer" unique_id=1448658050]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 4
 
-[node name="ModelsLabel" type="Label" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer/ModelLibrarySection"]
+[node name="ModelsLabel" type="Label" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer/ModelLibrarySection" unique_id=1633536280]
 layout_mode = 2
 text = "Model Library:"
 
-[node name="ModelLibraryList" type="ItemList" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer/ModelLibrarySection"]
+[node name="ModelLibraryList" type="ItemList" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer/ModelLibrarySection" unique_id=387282530]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="ModelButtonsContainer" type="HBoxContainer" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer/ModelLibrarySection"]
+[node name="ModelButtonsContainer" type="HBoxContainer" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer/ModelLibrarySection" unique_id=2031317161]
 layout_mode = 2
 
-[node name="ImportModelButton" type="Button" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer/ModelLibrarySection/ModelButtonsContainer"]
+[node name="ImportModelButton" type="Button" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer/ModelLibrarySection/ModelButtonsContainer" unique_id=1914961899]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Import"
 
-[node name="RemoveModelButton" type="Button" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer/ModelLibrarySection/ModelButtonsContainer"]
+[node name="RemoveModelButton" type="Button" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer/ModelLibrarySection/ModelButtonsContainer" unique_id=1956086818]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 disabled = true
 text = "Remove"
 
-[node name="ModelNameLabel" type="Label" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer/ModelLibrarySection"]
+[node name="ModelNameLabel" type="Label" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer/ModelLibrarySection" unique_id=34178780]
 unique_name_in_owner = true
 layout_mode = 2
 text = "No model loaded"
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="AnimationSection" type="VBoxContainer" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer"]
+[node name="AnimationSection" type="VBoxContainer" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer" unique_id=2125343312]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 4
 
-[node name="AnimationsLabel" type="Label" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer/AnimationSection"]
+[node name="AnimationsLabel" type="Label" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer/AnimationSection" unique_id=536457300]
 layout_mode = 2
 text = "Animations:"
 
-[node name="AnimationList" type="ItemList" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer/AnimationSection"]
+[node name="AnimationList" type="ItemList" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer/AnimationSection" unique_id=1858024280]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="ControlsContainer" type="HBoxContainer" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer/AnimationSection"]
+[node name="ControlsContainer" type="HBoxContainer" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer/AnimationSection" unique_id=2012984596]
 layout_mode = 2
 alignment = 1
 
-[node name="PlayButton" type="Button" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer/AnimationSection/ControlsContainer"]
+[node name="PlayButton" type="Button" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer/AnimationSection/ControlsContainer" unique_id=11605312]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(70, 0)
 layout_mode = 2
@@ -125,7 +126,7 @@ size_flags_horizontal = 3
 disabled = true
 text = "Play"
 
-[node name="PauseButton" type="Button" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer/AnimationSection/ControlsContainer"]
+[node name="PauseButton" type="Button" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer/AnimationSection/ControlsContainer" unique_id=251918599]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(70, 0)
 layout_mode = 2
@@ -133,7 +134,7 @@ size_flags_horizontal = 3
 disabled = true
 text = "Pause"
 
-[node name="StopButton" type="Button" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer/AnimationSection/ControlsContainer"]
+[node name="StopButton" type="Button" parent="HSplitContainer/Sidebar/MarginContainer/VBoxContainer/VSplitContainer/AnimationSection/ControlsContainer" unique_id=86577915]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(70, 0)
 layout_mode = 2
@@ -141,39 +142,39 @@ size_flags_horizontal = 3
 disabled = true
 text = "Stop"
 
-[node name="ViewportContainer" type="SubViewportContainer" parent="HSplitContainer"]
+[node name="ViewportContainer" type="SubViewportContainer" parent="HSplitContainer" unique_id=1887922885]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 stretch = true
 
-[node name="SubViewport" type="SubViewport" parent="HSplitContainer/ViewportContainer"]
+[node name="SubViewport" type="SubViewport" parent="HSplitContainer/ViewportContainer" unique_id=1158637388]
 handle_input_locally = false
 msaa_3d = 2
 size = Vector2i(988, 720)
 render_target_update_mode = 4
 
-[node name="World3D" type="Node3D" parent="HSplitContainer/ViewportContainer/SubViewport"]
+[node name="World3D" type="Node3D" parent="HSplitContainer/ViewportContainer/SubViewport" unique_id=389455390]
 
-[node name="CameraPivot" type="Node3D" parent="HSplitContainer/ViewportContainer/SubViewport/World3D"]
+[node name="CameraPivot" type="Node3D" parent="HSplitContainer/ViewportContainer/SubViewport/World3D" unique_id=1839286621]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
-[node name="Camera3D" type="Camera3D" parent="HSplitContainer/ViewportContainer/SubViewport/World3D/CameraPivot"]
+[node name="Camera3D" type="Camera3D" parent="HSplitContainer/ViewportContainer/SubViewport/World3D/CameraPivot" unique_id=2104680287]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, 0, 0.5, 3)
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="HSplitContainer/ViewportContainer/SubViewport/World3D"]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="HSplitContainer/ViewportContainer/SubViewport/World3D" unique_id=2027781654]
 transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 5, 0)
 shadow_enabled = true
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="HSplitContainer/ViewportContainer/SubViewport/World3D"]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="HSplitContainer/ViewportContainer/SubViewport/World3D" unique_id=1872884643]
 environment = SubResource("Environment_env")
 
-[node name="ModelContainer" type="Node3D" parent="HSplitContainer/ViewportContainer/SubViewport/World3D"]
+[node name="ModelContainer" type="Node3D" parent="HSplitContainer/ViewportContainer/SubViewport/World3D" unique_id=2035758316]
 unique_name_in_owner = true
 
-[node name="FileDialog" type="FileDialog" parent="."]
+[node name="FileDialog" type="FileDialog" parent="." unique_id=726895305]
 unique_name_in_owner = true
 title = "Open a File"
 size = Vector2i(600, 400)
